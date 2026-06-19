@@ -1,0 +1,273 @@
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+:root {
+    --page-bg: #f4f7fb;
+    --card-border: #dce4ef;
+    --ink: #172033;
+    --muted: #64748b;
+    --primary: #2563eb;
+    --primary-dark: #1e3a8a;
+    --primary-soft: #dbeafe;
+    --sidebar: #1e3a8a;
+    --slate: #475569;
+    --gray: #64748b;
+}
+
+body {
+    background: var(--page-bg);
+    color: var(--ink);
+}
+
+.app-shell {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 250px 1fr;
+}
+
+.sidebar {
+    background: var(--sidebar);
+    color: #fff;
+    padding: 1.25rem;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, .18);
+}
+
+.brand-mark,
+.login-badge {
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+}
+
+.brand-mark {
+    background: rgba(255, 255, 255, .14);
+    color: #fff;
+}
+
+.sidebar-menu {
+    display: grid;
+    gap: .35rem;
+}
+
+.sidebar-link {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: 8px;
+    padding: .72rem .85rem;
+    color: rgba(255, 255, 255, .82);
+    background: transparent;
+    text-align: left;
+    text-decoration: none;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    color: #fff;
+    background: rgba(255, 255, 255, .14);
+}
+
+.sidebar-button {
+    cursor: pointer;
+}
+
+.main-area {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    min-height: 68px;
+}
+
+.content-area {
+    flex: 1;
+    padding: 1.5rem;
+}
+
+.footer-note {
+    border-top: 1px solid var(--card-border);
+    background: #fff;
+    color: var(--muted);
+    font-size: .85rem;
+    padding: .9rem 1.5rem;
+}
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.filter-card,
+.chart-card,
+.metric-card,
+.info-panel,
+.login-card {
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, .04);
+}
+
+.filter-card,
+.chart-card,
+.info-panel {
+    background: #fff;
+    padding: 1rem;
+}
+
+.metric-card {
+    min-height: 124px;
+    padding: 1rem;
+    color: #fff;
+}
+
+.metric-blue {
+    background: var(--primary);
+}
+
+.metric-navy {
+    background: var(--primary-dark);
+}
+
+.metric-slate {
+    background: var(--slate);
+}
+
+.metric-gray {
+    background: var(--gray);
+}
+
+.metric-label,
+.metric-caption {
+    font-size: .82rem;
+    opacity: .9;
+}
+
+.metric-value {
+    font-size: clamp(1.08rem, 1.7vw, 1.45rem);
+    font-weight: 700;
+    letter-spacing: 0;
+    margin: .45rem 0 .18rem;
+    overflow-wrap: anywhere;
+}
+
+.card-title-row {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-bottom: 1rem;
+}
+
+.code-block {
+    background: #111827;
+    color: #e5edf8;
+    border-radius: 8px;
+    padding: 1rem;
+    font-size: .82rem;
+    white-space: pre-wrap;
+}
+
+.info-list dt {
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.info-list dd {
+    color: var(--muted);
+    margin-bottom: .65rem;
+}
+
+.stack-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.stack-list span {
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    padding: .35rem .6rem;
+    font-size: .86rem;
+}
+
+.form-control,
+.form-select,
+.btn {
+    border-radius: 8px;
+}
+
+canvas {
+    max-width: 100%;
+}
+
+.login-page {
+    background: linear-gradient(180deg, #eaf2ff, #f8fafc);
+}
+
+.login-wrapper {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+}
+
+.login-card {
+    width: min(100%, 420px);
+    background: #fff;
+    padding: 1.5rem;
+}
+
+.login-badge {
+    background: var(--primary);
+    color: #fff;
+}
+
+.login-help {
+    background: #f8fafc;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: .8rem;
+}
+
+@media (max-width: 992px) {
+    .app-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: static;
+    }
+
+    .sidebar-menu {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .content-area {
+        padding: 1rem;
+    }
+
+    .sidebar-menu {
+        grid-template-columns: 1fr;
+    }
+
+    .metric-card {
+        min-height: 138px;
+    }
+}

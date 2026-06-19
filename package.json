@@ -1,0 +1,18 @@
+{
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build"
+    },
+    "devDependencies": {
+        "concurrently": "latest",
+        "laravel-vite-plugin": "latest",
+        "vite": "latest"
+    },
+    "dependencies": {
+        "@popperjs/core": "latest",
+        "bootstrap": "^5.3.3",
+        "chart.js": "^4.4.7"
+    }
+}
